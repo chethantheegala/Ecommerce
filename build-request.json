@@ -1,0 +1,209 @@
+{
+  "kind": "build_request",
+  "title": "Build modern e-commerce website UI",
+  "projectName": "Modern Shop",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "text": "Create a homepage hero section with a large promotion banner that includes a headline, subheadline, call-to-action button, and background image. The hero section must span the full width of the viewport and be visually prominent.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Homepage hero section with promotion banner"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero section is displayed at the top of the homepage",
+        "Includes headline text, subheadline text, and a CTA button",
+        "Background image covers the hero section",
+        "Responsive layout adjusts for mobile and desktop viewports"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create a product grid component that displays exactly 8 products. Each product card must show a product image, title, price, and an 'Add to Cart' button. The grid should be responsive, showing multiple columns on desktop and stacking appropriately on mobile.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Product grid (8 products with image, title, price, add to cart button)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Grid displays 8 product cards",
+        "Each card includes product image, title, price, and Add to Cart button",
+        "Grid uses responsive columns (e.g., 4 columns on desktop, 2 on tablet, 1 on mobile)",
+        "Add to Cart button is clickable and visually distinct"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Create a category filter sidebar that allows users to filter products by category. The sidebar must be collapsible on mobile devices and fixed on desktop. Include at least 4-5 product categories as filter options.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Category filter sidebar"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Sidebar displays a list of product categories as filter options",
+        "Sidebar is fixed and visible on desktop viewports",
+        "Sidebar collapses into a toggle menu on mobile viewports",
+        "Selecting a category filters the product grid"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create a product details page that displays a single product's full information including a large product image, title, detailed description, price, quantity selector, and Add to Cart button. The page must be accessible via navigation from the product grid.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Product details page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Page displays large product image, title, description, and price",
+        "Includes a quantity selector and Add to Cart button",
+        "Layout is responsive for mobile and desktop",
+        "Page is accessible by clicking on products in the product grid"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Create a shopping cart page that displays all items added to the cart. Each cart item must show the product image, title, price, quantity selector, subtotal, and a remove button. Include a cart summary section with subtotal, shipping, and total price, along with a Checkout button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Shopping cart page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cart page lists all items with image, title, price, quantity, and subtotal",
+        "Each item has a remove button and quantity selector",
+        "Cart summary displays subtotal, shipping cost, and total",
+        "Checkout button navigates to the checkout page",
+        "Layout is responsive for mobile and desktop"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create a checkout page with a multi-step or single-form layout that collects shipping address, payment information, and order review. Include form fields for name, address, city, postal code, and payment details. Display an order summary with item list and total price, and include a Place Order button.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Checkout page"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkout page includes form fields for shipping address and payment information",
+        "Order summary displays cart items and total price",
+        "Place Order button is prominent and functional",
+        "Form validation provides feedback for required fields",
+        "Layout is responsive for mobile and desktop"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Apply a clean minimalist design theme across all e-commerce pages using a white background with soft shadows for cards and components. Use a cohesive color palette with neutral tones, consistent typography, subtle borders, and ample whitespace. Ensure visual hierarchy is clear and the design feels modern and uncluttered.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Clean minimalist design",
+          "White background with soft shadows"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use a white or light neutral background",
+        "Cards and components have soft drop shadows",
+        "Typography is consistent with clear hierarchy",
+        "Color palette uses neutral tones with minimal accent colors",
+        "Design feels spacious with ample whitespace"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Ensure all e-commerce pages (homepage, product grid, product details, shopping cart, checkout) are fully responsive and adapt seamlessly to mobile and desktop viewports. Use responsive breakpoints to adjust layouts, stack components, and ensure touch-friendly interactions on mobile devices.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "Fully responsive for mobile and desktop"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages render correctly on mobile (320px+) and desktop (1024px+) viewports",
+        "Layouts adjust using responsive breakpoints",
+        "Navigation, grids, and forms stack appropriately on smaller screens",
+        "Touch targets are appropriately sized for mobile interaction"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Render all generated product images, hero background, and promotional assets as static assets located in frontend/public/assets/generated. Ensure images are referenced correctly in components and displayed with appropriate dimensions and aspect ratios.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are stored in frontend/public/assets/generated",
+        "Components reference image paths correctly",
+        "Images display with proper dimensions and aspect ratios"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit frontend/src/hooks/useInternetIdentity.ts",
+    "Do not edit frontend/src/hooks/useInternetIdentity.tsx",
+    "Do not edit frontend/src/hooks/useActor.ts",
+    "Do not edit frontend/src/main.tsx",
+    "Do not edit frontend/src/components/ui components",
+    "Use only React, Tailwind CSS, and shadcn/ui for the frontend stack"
+  ],
+  "nonGoals": [
+    "Backend product database or API integration",
+    "Real payment processing or Stripe integration",
+    "User authentication or account management",
+    "Order history or user profile pages",
+    "Email notifications or order confirmations",
+    "Inventory management or admin dashboard"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero section background image with modern e-commerce promotional style, bright and inviting (hero-background.dim_1920x600.png)",
+      "Product 1 image: Modern wireless headphones, white background (product-1.dim_400x400.png)",
+      "Product 2 image: Smartwatch with black band, white background (product-2.dim_400x400.png)",
+      "Product 3 image: Laptop computer silver, white background (product-3.dim_400x400.png)",
+      "Product 4 image: Coffee maker stainless steel, white background (product-4.dim_400x400.png)",
+      "Product 5 image: Running shoes blue, white background (product-5.dim_400x400.png)",
+      "Product 6 image: Backpack gray modern design, white background (product-6.dim_400x400.png)",
+      "Product 7 image: Desk lamp minimalist white, white background (product-7.dim_400x400.png)",
+      "Product 8 image: Water bottle stainless steel, white background (product-8.dim_400x400.png)"
+    ],
+    "edits": []
+  }
+}

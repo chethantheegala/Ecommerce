@@ -1,0 +1,252 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Modern E-commerce Website UI",
+  "requirements": [
+    {
+      "id": "REQ-8",
+      "summary": "Create homepage hero section with promotion banner, headline, subheadline, CTA button, and background image",
+      "acceptanceCriteria": [
+        "Hero section is displayed at the top of the homepage",
+        "Includes headline text, subheadline text, and a CTA button",
+        "Background image covers the hero section",
+        "Responsive layout adjusts for mobile and desktop viewports"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create hero section component with headline, subheadline, CTA button, and background image using frontend/public/assets/generated/hero-background.dim_1920x600.png. Use Tailwind CSS for responsive full-width layout with flexbox centering and overlay text styling."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create homepage that renders HeroSection component at the top, followed by product grid and category filter sections. Use responsive container layout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace existing dashboard navigation logic with e-commerce routing. Add route for Home page and wire it as the default landing page. Update navigation state management to support Shop, Cart, and Checkout pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create responsive product grid component displaying 8 products with image, title, price, and Add to Cart button",
+      "acceptanceCriteria": [
+        "Grid displays 8 product cards",
+        "Each card includes product image, title, price, and Add to Cart button",
+        "Grid uses responsive columns (e.g., 4 columns on desktop, 2 on tablet, 1 on mobile)",
+        "Add to Cart button is clickable and visually distinct"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create product card component that displays product image, title, price, and Add to Cart button. Use shadcn/ui Card component with soft shadow styling. Include onClick handler for Add to Cart button that updates cart state."
+        },
+        {
+          "path": "frontend/src/components/ProductGrid.tsx",
+          "operation": "create",
+          "description": "Create product grid component that renders 8 ProductCard components in a responsive grid layout. Use Tailwind CSS grid with responsive columns (grid-cols-1 md:grid-cols-2 lg:grid-cols-4). Wire product data including images from frontend/public/assets/generated/product-1.dim_400x400.png through frontend/public/assets/generated/product-8.dim_400x400.png with corresponding product details."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create custom React hook for managing cart state using React Context or local state. Provide functions for adding items, removing items, updating quantities, and calculating totals. Store cart data in memory."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Wire ProductGrid component into the homepage below the HeroSection. Pass cart management functions from useCart hook to ProductGrid for Add to Cart functionality."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Create collapsible category filter sidebar with 4-5 product categories, fixed on desktop and collapsible on mobile",
+      "acceptanceCriteria": [
+        "Sidebar displays a list of product categories as filter options",
+        "Sidebar is fixed and visible on desktop viewports",
+        "Sidebar collapses into a toggle menu on mobile viewports",
+        "Selecting a category filters the product grid"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CategorySidebar.tsx",
+          "operation": "create",
+          "description": "Create category filter sidebar component with 4-5 category options (e.g., Electronics, Home, Fashion, Sports, Accessories). Use shadcn/ui components for filter checkboxes or radio buttons. Implement responsive behavior: fixed sidebar on desktop (lg:block), collapsible drawer on mobile using state toggle. Include category selection handler that filters products."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Wire CategorySidebar component into the homepage layout alongside ProductGrid. Implement filter logic that updates visible products based on selected category. Use flex or grid layout to position sidebar and product grid side by side on desktop."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create product details page with large image, title, description, price, quantity selector, and Add to Cart button",
+      "acceptanceCriteria": [
+        "Page displays large product image, title, description, and price",
+        "Includes a quantity selector and Add to Cart button",
+        "Layout is responsive for mobile and desktop",
+        "Page is accessible by clicking on products in the product grid"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetails.tsx",
+          "operation": "create",
+          "description": "Create product details page that displays large product image, title, detailed description, price, quantity selector (using shadcn/ui Input component with number type), and Add to Cart button. Use responsive two-column layout (image on left, details on right) on desktop, stacked on mobile. Wire Add to Cart functionality using useCart hook."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Add onClick handler to ProductCard that navigates to ProductDetails page, passing product ID or data as route parameter. Make card clickable and add hover effects to indicate interactivity."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ProductDetails page with dynamic product ID parameter (e.g., /product/:id). Wire navigation logic to support clicking products from the grid."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Create shopping cart page displaying cart items with image, title, price, quantity selector, remove button, and cart summary with checkout button",
+      "acceptanceCriteria": [
+        "Cart page lists all items with image, title, price, quantity, and subtotal",
+        "Each item has a remove button and quantity selector",
+        "Cart summary displays subtotal, shipping cost, and total",
+        "Checkout button navigates to the checkout page",
+        "Layout is responsive for mobile and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Cart.tsx",
+          "operation": "create",
+          "description": "Create shopping cart page that renders list of cart items using useCart hook. Each item displays product image, title, price, quantity selector (using shadcn/ui Input), subtotal calculation, and remove button (using shadcn/ui Button with destructive variant). Include cart summary section showing subtotal, shipping cost, and total price. Add Checkout button that navigates to checkout page. Use responsive layout with cart items list and summary side by side on desktop, stacked on mobile."
+        },
+        {
+          "path": "frontend/src/components/CartItem.tsx",
+          "operation": "create",
+          "description": "Create cart item component that displays individual cart item with image, title, price, quantity selector, subtotal, and remove button. Wire quantity update and remove handlers from useCart hook."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for Cart page (/cart). Update navigation to include cart icon or link in navbar that navigates to cart page."
+        },
+        {
+          "path": "frontend/src/components/Navbar.tsx",
+          "operation": "modify",
+          "description": "Replace existing dashboard-focused navbar with e-commerce navigation. Add cart icon with item count badge that links to cart page. Include navigation links for Home/Shop. Remove search input and notification bell if not needed for e-commerce flow."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Create checkout page with shipping/payment form fields, order summary, and Place Order button",
+      "acceptanceCriteria": [
+        "Checkout page includes form fields for shipping address and payment information",
+        "Order summary displays cart items and total price",
+        "Place Order button is prominent and functional",
+        "Form validation provides feedback for required fields",
+        "Layout is responsive for mobile and desktop"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "create",
+          "description": "Create checkout page with form collecting shipping address (name, address, city, postal code) and payment information fields using shadcn/ui Input and Label components. Include order summary section displaying cart items and total price from useCart hook. Add prominent Place Order button using shadcn/ui Button. Implement form validation with error messages for required fields. Use responsive layout with form on left, order summary on right on desktop, stacked on mobile."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for Checkout page (/checkout). Wire navigation from Cart page checkout button to this route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Apply clean minimalist design theme with white background, soft shadows, neutral color palette, and consistent typography across all pages",
+      "acceptanceCriteria": [
+        "All pages use a white or light neutral background",
+        "Cards and components have soft drop shadows",
+        "Typography is consistent with clear hierarchy",
+        "Color palette uses neutral tones with minimal accent colors",
+        "Design feels spacious with ample whitespace"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global CSS theme variables to implement clean minimalist design. Set background to white (--background: 0 0% 100%), use neutral gray tones for borders and secondary elements, define soft shadow variables for cards. Adjust typography scale for clear hierarchy with larger headings and comfortable body text sizing. Ensure ample spacing utilities are available."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme extensions for minimalist design. Update shadow definitions for soft drop shadows (e.g., shadow-sm, shadow-md). Set neutral color palette using grays and single accent color. Configure spacing scale with generous whitespace values. Ensure typography plugin or custom font sizes support clear hierarchy."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Ensure all e-commerce pages are fully responsive with appropriate breakpoints for mobile and desktop viewports",
+      "acceptanceCriteria": [
+        "All pages render correctly on mobile (320px+) and desktop (1024px+) viewports",
+        "Layouts adjust using responsive breakpoints",
+        "Navigation, grids, and forms stack appropriately on smaller screens",
+        "Touch targets are appropriately sized for mobile interaction"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Review and ensure responsive layout using Tailwind breakpoints (sm:, md:, lg:). Verify hero section, category sidebar, and product grid adapt correctly across viewport sizes. Test that sidebar collapses on mobile and grid columns adjust appropriately."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetails.tsx",
+          "operation": "modify",
+          "description": "Verify responsive layout transitions from two-column (desktop) to stacked (mobile) using Tailwind responsive utilities. Ensure touch targets for buttons and quantity selectors meet minimum size requirements (min 44x44px)."
+        },
+        {
+          "path": "frontend/src/pages/Cart.tsx",
+          "operation": "modify",
+          "description": "Verify cart items list and summary stack appropriately on mobile viewports. Ensure cart item components remain readable and touch-friendly on small screens."
+        },
+        {
+          "path": "frontend/src/pages/Checkout.tsx",
+          "operation": "modify",
+          "description": "Verify checkout form and order summary stack on mobile, display side by side on desktop. Ensure form inputs have adequate touch target sizes and proper spacing on mobile devices."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Wire generated product and hero images as static assets from frontend/public/assets/generated directory",
+      "acceptanceCriteria": [
+        "Generated images are stored in frontend/public/assets/generated",
+        "Components reference image paths correctly",
+        "Images display with proper dimensions and aspect ratios"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Wire hero background image using the exact file path frontend/public/assets/generated/hero-background.dim_1920x600.png. Reference as /assets/generated/hero-background.dim_1920x600.png in img src or CSS background-image. Ensure image covers the hero section with proper aspect ratio and responsive scaling."
+        },
+        {
+          "path": "frontend/src/components/ProductGrid.tsx",
+          "operation": "modify",
+          "description": "Wire product images using exact file paths: frontend/public/assets/generated/product-1.dim_400x400.png through frontend/public/assets/generated/product-8.dim_400x400.png. Map each product to its corresponding generated image file. Reference images as /assets/generated/product-X.dim_400x400.png in ProductCard components. Ensure 400x400 dimensions are maintained with proper aspect ratio."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetails.tsx",
+          "operation": "modify",
+          "description": "Wire product detail images using the same generated image files from frontend/public/assets/generated/product-X.dim_400x400.png. Display at larger size while maintaining aspect ratio. Ensure selected product's image file is referenced correctly based on product ID."
+        }
+      ]
+    }
+  ]
+}

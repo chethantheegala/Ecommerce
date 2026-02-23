@@ -1,0 +1,185 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-homepage-hero-section-with-a-large-promotion-banner-that-includes-a-headline-subheadline-call-to-action-button-and-background-image-the-hero-section-must-span-the-full-width-of-the-viewport-and-be-visually-prominent",
+      "featureTitle": "Create a homepage hero section with a large promotion banner that includes a headline, subheadline, call-to-action button, and background image. The hero section must span the full width of the viewport and be visually prominent.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-product-grid-component-that-displays-exactly-8-products-each-product-card-must-show-a-product-image-title-price-and-an-add-to-cart-button-the-grid-should-be-responsive-showing-multiple-columns-on-desktop-and-stacking-appropriately-on-mobile",
+      "featureTitle": "Create a product grid component that displays exactly 8 products. Each product card must show a product image, title, price, and an 'Add to Cart' button. The grid should be responsive, showing multiple columns on desktop and stacking appropriately on mobile.",
+      "files": [
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/components/ProductGrid.tsx",
+        "frontend/src/hooks/useCart.ts",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-category-filter-sidebar-that-allows-users-to-filter-products-by-category-the-sidebar-must-be-collapsible-on-mobile-devices-and-fixed-on-desktop-include-at-least-4-5-product-categories-as-filter-options",
+      "featureTitle": "Create a category filter sidebar that allows users to filter products by category. The sidebar must be collapsible on mobile devices and fixed on desktop. Include at least 4-5 product categories as filter options.",
+      "files": [
+        "frontend/src/components/CategorySidebar.tsx",
+        "frontend/src/pages/Home.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-product-details-page-that-displays-a-single-product-s-full-information-including-a-large-product-image-title-detailed-description-price-quantity-selector-and-add-to-cart-button-the-page-must-be-accessible-via-navigation-from-the-product-grid",
+      "featureTitle": "Create a product details page that displays a single product's full information including a large product image, title, detailed description, price, quantity selector, and Add to Cart button. The page must be accessible via navigation from the product grid.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/ProductDetails.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-shopping-cart-page-that-displays-all-items-added-to-the-cart-each-cart-item-must-show-the-product-image-title-price-quantity-selector-subtotal-and-a-remove-button-include-a-cart-summary-section-with-subtotal-shipping-and-total-price-along-with-a-checkout-button",
+      "featureTitle": "Create a shopping cart page that displays all items added to the cart. Each cart item must show the product image, title, price, quantity selector, subtotal, and a remove button. Include a cart summary section with subtotal, shipping, and total price, along with a Checkout button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CartItem.tsx",
+        "frontend/src/components/Navbar.tsx",
+        "frontend/src/pages/Cart.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-checkout-page-with-a-multi-step-or-single-form-layout-that-collects-shipping-address-payment-information-and-order-review-include-form-fields-for-name-address-city-postal-code-and-payment-details-display-an-order-summary-with-item-list-and-total-price-and-include-a-place-order-button",
+      "featureTitle": "Create a checkout page with a multi-step or single-form layout that collects shipping address, payment information, and order review. Include form fields for name, address, city, postal code, and payment details. Display an order summary with item list and total price, and include a Place Order button.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/Checkout.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-clean-minimalist-design-theme-across-all-e-commerce-pages-using-a-white-background-with-soft-shadows-for-cards-and-components-use-a-cohesive-color-palette-with-neutral-tones-consistent-typography-subtle-borders-and-ample-whitespace-ensure-visual-hierarchy-is-clear-and-the-design-feels-modern-and-uncluttered",
+      "featureTitle": "Apply a clean minimalist design theme across all e-commerce pages using a white background with soft shadows for cards and components. Use a cohesive color palette with neutral tones, consistent typography, subtle borders, and ample whitespace. Ensure visual hierarchy is clear and the design feels modern and uncluttered.",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-all-e-commerce-pages-homepage-product-grid-product-details-shopping-cart-checkout-are-fully-responsive-and-adapt-seamlessly-to-mobile-and-desktop-viewports-use-responsive-breakpoints-to-adjust-layouts-stack-components-and-ensure-touch-friendly-interactions-on-mobile-devices",
+      "featureTitle": "Ensure all e-commerce pages (homepage, product grid, product details, shopping cart, checkout) are fully responsive and adapt seamlessly to mobile and desktop viewports. Use responsive breakpoints to adjust layouts, stack components, and ensure touch-friendly interactions on mobile devices.",
+      "files": [
+        "frontend/src/pages/Cart.tsx",
+        "frontend/src/pages/Checkout.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/pages/ProductDetails.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-all-generated-product-images-hero-background-and-promotional-assets-as-static-assets-located-in-frontend-public-assets-generated-ensure-images-are-referenced-correctly-in-components-and-displayed-with-appropriate-dimensions-and-aspect-ratios",
+      "featureTitle": "Render all generated product images, hero background, and promotional assets as static assets located in frontend/public/assets/generated. Ensure images are referenced correctly in components and displayed with appropriate dimensions and aspect ratios.",
+      "files": [
+        "frontend/src/components/HeroSection.tsx",
+        "frontend/src/components/ProductGrid.tsx",
+        "frontend/src/pages/ProductDetails.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
